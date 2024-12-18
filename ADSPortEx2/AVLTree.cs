@@ -74,11 +74,21 @@ namespace ADSPortEx2
 
             return Balance(node); // Ensure the tree remains balanced
         }
+
         // Finds the node with the smallest value
         private Node<T> FindMin(Node<T> node)
         {
             while (node.Left != null) node = node.Left;
             return node;
+        }
+
+        // Calculates the height of the subtree rooted at the given node
+        private int Height(Node<T> node)
+        {
+            if (node == null)
+                return -1; // Base case: height of an empty tree is -1
+
+            return 1 + Math.Max(Height(node.Left), Height(node.Right)); // Recursive height calculation
         }
 
         // Balances the subtree
@@ -122,7 +132,7 @@ namespace ADSPortEx2
             temp.Right = node;
             return temp;
         }
-
+     
         // Performs a left rotation on the subtree
         private Node<T> RotateLeft(Node<T> node)
         {
@@ -130,6 +140,7 @@ namespace ADSPortEx2
             node.Right = temp.Left;
             temp.Left = node;
             return temp;
-        } 
-        //end of class
-    }
+        }
+    } // End of class
+}
+

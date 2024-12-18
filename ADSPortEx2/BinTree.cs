@@ -23,7 +23,29 @@ namespace ADSPortEx2
             root = null;
         }
 
+        // Wrapper for InOrder traversal
+        public string GetInOrder()
+        {
+            string buffer = "";
+            InOrder(ref buffer, root);
+            return buffer;
+        }
 
+        // Wrapper for PreOrder traversal
+        public string GetPreOrder()
+        {
+            string buffer = "";
+            PreOrder(ref buffer, root);
+            return buffer;
+        }
+
+        // Wrapper for PostOrder traversal
+        public string GetPostOrder()
+        {
+            string buffer = "";
+            PostOrder(ref buffer, root);
+            return buffer;
+        }
 
 
         //Functions for EX.2A
