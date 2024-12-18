@@ -15,32 +15,50 @@ namespace ADSPortEx2
     // - Adam.M 
     class BinTree<T> where T : IComparable
     {
+        protected Node<T> root;
 
+        // constructor to intialise the root node as null
         public BinTree()
         {
-            throw new NotImplementedException();
+            root = null;
         }
 
-        public BinTree(Node<T> node)
-        {
-            throw new NotImplementedException();
-        }
+
 
 
         //Functions for EX.2A
-        public void InOrder(ref string buffer)
+        // InOrder traversal - visits nodes in LEFT, ROOT, RIGHT ORDER
+        // Adds node data to the buffer in sorted order for a binary search tree.
+        public void InOrder(ref string buffer, Node<T> node)
         {
-            throw new NotImplementedException();
+            if (node != null)
+            {
+                InOrder(ref buffer, node.Left); // visits left subtree
+                buffer += node.Data.ToString() + "\n"; // visits root
+                InOrder(ref buffer, node.Right); // visits right subtree
+            }
         }
 
-        public void PreOrder(ref string buffer)
+        // Preorder traversal - visits nodes is root,left,right order
+        public void PreOrder(ref string buffer, Node<T> node)
         {
-            throw new NotImplementedException();
+            if (node != null)
+            {
+                buffer += node.Data.ToString() + "\n"; // visits root
+                PreOrder(ref buffer, node.Left); // visits left subtree
+                PreOrder(ref buffer, node.Right); // visits right subtree
+            }
         }
 
-        public void PostOrder(ref string buffer)
+        // PostOrder traversal - visits nodes in left,right,root order
+        public void PostOrder(ref string buffer, Node<T> node)
         {
-            throw new NotImplementedException();
+            if (node != null)
+            {
+                PostOrder(ref buffer, node.Left);
+                PostOrder(ref buffer, node.Right);
+                buffer += node.Data.ToString() + "\n";
+            }
         }
 
         //Free space, use as necessary to address task requirements... 
