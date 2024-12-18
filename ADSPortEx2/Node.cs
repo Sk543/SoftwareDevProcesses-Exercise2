@@ -14,17 +14,15 @@ namespace ADSPortEx2
 
     class Node<T> where T : IComparable
     {
+        public T Data { get; set; }
+        public Node<T> Left { get; set; }
+        public Node<T> Right { get; set; }
 
         public Node(T item)
         {
-            throw new NotImplementedException();
+            Data = item;
+            Left = null;
+            Right = null;
         }
-
-        public T Data
-        {
-            get { throw new NotImplementedException(); }
-            set { throw new NotImplementedException(); }
-        }
-
-    } // End of class
+    } // End of Class
 }

@@ -22,7 +22,7 @@ namespace ADSPortEx2
 
     // - Adam.M 
 
-    class AVLTree<T> : BSTree<T> where T : IComparable
+    class AVLTree<T> : BSTree<T> where T : IComparable 
     {
 
         //Functions for EX.2C
