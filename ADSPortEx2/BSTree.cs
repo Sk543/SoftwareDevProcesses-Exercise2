@@ -20,40 +20,77 @@ namespace ADSPortEx2
 
     class BSTree<T> : BinTree<T> where T : IComparable
     {
-
-        public BSTree()
-        {
-            throw new NotImplementedException();
-        }
-
-        //Functions for EX.2A
+        // Inserts an item into the binary search tree.
         public void InsertItem(T item)
         {
-            throw new NotImplementedException();
+            root = InsertItem(item, root);
         }
 
+        // Helper method for InsertItem. Recursively finds the correct position for the new item.
+        private Node<T> InsertItem(T item, Node<T> node)
+        {
+            if (node == null)
+                return new Node<T>(item);
+
+            if (item.CompareTo(node.Data) < 0)
+                node.Left = InsertItem(item, node.Left); // Insert into left subtree
+            else if (item.CompareTo(node.Data) > 0)
+                node.Right = InsertItem(item, node.Right); // Insert into right subtree
+
+            return node;
+        }
+
+        // Calculates the height of the binary search tree.
         public int Height()
         {
-            throw new NotImplementedException();
+            return Height(root);
         }
 
-        //Functions for EX.2B
+        // Helper method for Height.
+        private int Height(Node<T> node)
+        {
+            if (node == null)
+                return -1; // Base case: height of an empty tree is -1
 
+            return 1 + Math.Max(Height(node.Left), Height(node.Right)); // Recursive height calculation
+        }
+
+        // Counts the total number of nodes in the binary search tree.
         public int Count()
         {
-            throw new NotImplementedException();
+            return Count(root);
         }
 
+        // Helper method for Count.
+        private int Count(Node<T> node)
+        {
+            if (node == null)
+                return 0; // Base case: no nodes in an empty tree
+
+            return 1 + Count(node.Left) + Count(node.Right); // Sum nodes in left and right subtrees
+        }
+
+        // Updates the data of an existing node in the binary search tree.
         public void Update(T item)
         {
-            throw new NotImplementedException();
+            Node<T> node = FindNode(item, root);
+            if (node != null)
+            {
+                node.Data = item; // Update the node's data
+            }
         }
 
-        //Free space, use as necessary to address task requirements... 
+        // Finds a node with the specified data in the binary search tree.
+        private Node<T> FindNode(T item, Node<T> node)
+        {
+            if (node == null || item.CompareTo(node.Data) == 0)
+                return node; // base case: node is null or data matches
 
+            if (item.CompareTo(node.Data) < 0)
+                return FindNode(item, node.Left); // Search in left subtree
 
+            return FindNode(item, node.Right); // Search in right subtree
+        }
+    } //End of class
 
-
-
-    }// End of class
 }
