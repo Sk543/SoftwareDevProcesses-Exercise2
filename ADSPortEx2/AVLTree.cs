@@ -45,13 +45,13 @@ namespace ADSPortEx2
             return node;
         }
 
-        // Removes an item from the AVL tree, ensuring the tree remains balanced.
+        // Removes an item from the AVL tree
         public new void RemoveItem(T item)
         {
             root = RemoveItem(item, root);
         }
 
-        // Helper method for RemoveItem. Recursively removes a node and balances the tree.
+        // Helper method for RemoveItem, Recursively removes a node
         private Node<T> RemoveItem(T item, Node<T> node)
         {
             if (node == null) return null; // Item not found
@@ -74,4 +74,62 @@ namespace ADSPortEx2
 
             return Balance(node); // Ensure the tree remains balanced
         }
+        // Finds the node with the smallest value
+        private Node<T> FindMin(Node<T> node)
+        {
+            while (node.Left != null) node = node.Left;
+            return node;
+        }
+
+        // Balances the subtree
+        private Node<T> Balance(Node<T> node)
+        {
+            int balanceFactor = Height(node.Left) - Height(node.Right);
+
+            if (balanceFactor > 1) // Left heavy
+            {
+                if (Height(node.Left.Left) >= Height(node.Left.Right))
+                {
+                    node = RotateRight(node); // Right rotation
+                }
+                else
+                {
+                    node.Left = RotateLeft(node.Left); // Left-Right rotation
+                    node = RotateRight(node);
+                }
+            }
+            else if (balanceFactor < -1) // Right heavy
+            {
+                if (Height(node.Right.Right) >= Height(node.Right.Left))
+                {
+                    node = RotateLeft(node); // Left rotation
+                }
+                else
+                {
+                    node.Right = RotateRight(node.Right); // Right-Left rotation
+                    node = RotateLeft(node);
+                }
+            }
+
+            return node; // Return the balanced node
+        }
+
+        // Performs a right rotation on the subtree
+        private Node<T> RotateRight(Node<T> node)
+        {
+            Node<T> temp = node.Left;
+            node.Left = temp.Right;
+            temp.Right = node;
+            return temp;
+        }
+
+        // Performs a left rotation on the subtree
+        private Node<T> RotateLeft(Node<T> node)
+        {
+            Node<T> temp = node.Right;
+            node.Right = temp.Left;
+            temp.Left = node;
+            return temp;
+        } 
+        //end of class
     }
