@@ -8,40 +8,41 @@ namespace ADSPortEx2
 {
     //Film class implementation for Assessed Exercise 2
 
+
     class Film : IComparable
     {
-        public Film()
-        {
-            throw new NotImplementedException();
-        }
+        //properties for storing film details
+        public string Title { get; set; }
+        public string Director { get; set; }
+        public int Quantity { get; set; }
 
+        // Constructor to initialize the film object with title, director, and quantity.
         public Film(string title, string director, int quantity)
         {
-            throw new NotImplementedException();
+            Title = title;
+            Director = director;
+            Quantity = quantity;
         }
 
-        public string Title
-        {
-            get { throw new NotImplementedException(); }
-            set { throw new NotImplementedException(); }
-        }
-
-        public string Director
-        {
-            get { throw new NotImplementedException(); }
-            set { throw new NotImplementedException(); }
-        }
-
-        public int Quantity
-        {
-            get { throw new NotImplementedException(); }
-            set { throw new NotImplementedException(); }
-        }
-
+        // Compares the current film object with another objec for sorting and ordering
         public int CompareTo(object obj)
         {
-            throw new NotImplementedException();
+            if (obj == null) return 1;
+
+            // cast the object to a film
+            Film otherFilm = obj as Film;
+            if (otherFilm == null)
+            {
+                // Throws an exception if the object being compared is not a film
+                throw new ArgumentException("Object is not a Film");
+            }
+            return CompareToHelper(otherFilm);
         }
 
-    }// End of class
+        // Helper for comparing two film objects by their title
+        private int CompareToHelper(Film otherFilm)
+        {
+            return Title.CompareTo(otherFilm.Title); // Compare by title
+        }
+    } // End of Class
 }
