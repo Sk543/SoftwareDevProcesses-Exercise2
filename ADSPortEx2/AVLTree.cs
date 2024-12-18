@@ -22,26 +22,56 @@ namespace ADSPortEx2
 
     // - Adam.M 
 
-    class AVLTree<T> : BSTree<T> where T : IComparable 
+    class AVLTree<T> : BSTree<T> where T : IComparable
     {
-
-        //Functions for EX.2C
+        // Inserts an item into the AVL tree, ensuring the tree remains balanced.
         public new void InsertItem(T item)
         {
-            throw new NotImplementedException();
+            root = InsertItem(item, root);
         }
 
+        // Helper method for InsertItem. Recursively inserts a node and balances the tree.
+        private Node<T> InsertItem(T item, Node<T> node)
+        {
+            if (node == null)
+                return new Node<T>(item);
+
+            if (item.CompareTo(node.Data) < 0)
+                node.Left = InsertItem(item, node.Left); // Insert into left subtree
+            else if (item.CompareTo(node.Data) > 0)
+                node.Right = InsertItem(item, node.Right); // Insert into right subtree
+
+            node = Balance(node); // Ensure the tree remains balanced
+            return node;
+        }
+
+        // Removes an item from the AVL tree, ensuring the tree remains balanced.
         public new void RemoveItem(T item)
         {
-            throw new NotImplementedException();
+            root = RemoveItem(item, root);
         }
 
-        //Free space, use as required
+        // Helper method for RemoveItem. Recursively removes a node and balances the tree.
+        private Node<T> RemoveItem(T item, Node<T> node)
+        {
+            if (node == null) return null; // Item not found
 
+            if (item.CompareTo(node.Data) < 0)
+                node.Left = RemoveItem(item, node.Left); // Remove from left subtree
+            else if (item.CompareTo(node.Data) > 0)
+                node.Right = RemoveItem(item, node.Right); // Remove from right subtree
+            else
+            {
+                // Node with only one child or no child
+                if (node.Left == null) return node.Right;
+                if (node.Right == null) return node.Left;
 
+                // Node with two children: Get the inorder successor (smallest in the right subtree)
+                Node<T> temp = FindMin(node.Right);
+                node.Data = temp.Data;
+                node.Right = RemoveItem(temp.Data, node.Right); // Remove the inorder successor
+            }
 
-
-
-
-    }// End of class
-}
+            return Balance(node); // Ensure the tree remains balanced
+        }
+    }
